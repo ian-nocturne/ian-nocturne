@@ -4,94 +4,96 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#07132a">
+<meta name="theme-color" content="#071329">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; font-src 'self'; frame-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Ian · Nocturne Lab</title>
-<meta name="description" content="I’m Ian. Here are two open-source tools I built after hours, the experiments behind them, and a little drawing you can turn.">
+<title>Nocturne Lab · Open source and workshop notes</title>
+<meta name="description" content="A scratch ticket for two people on opposite shifts. Try it, then explore the experiments and code behind Persistent Harness and Memlet.">
 <link rel="canonical" href="https://ian-nocturne.github.io/ian-nocturne/">
 <link rel="alternate" hreflang="ko" href="https://ian-nocturne.github.io/ian-nocturne/ko.html">
 <link rel="alternate" hreflang="en" href="https://ian-nocturne.github.io/ian-nocturne/">
 <link rel="alternate" hreflang="x-default" href="https://ian-nocturne.github.io/ian-nocturne/">
-<link rel="icon" href="art/ian.jpg?v=2">
-<meta property="og:type" content="profile">
-<meta property="og:title" content="Ian · Nocturne Lab">
-<meta property="og:description" content="I’m Ian. Here are two open-source tools I built after hours, the experiments behind them, and a little drawing you can turn.">
+<link rel="icon" href="art/ian.jpg?v=3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nocturne Lab · Open source and workshop notes">
+<meta property="og:description" content="A scratch ticket for two people on opposite shifts. Try it, then explore the experiments and code behind Persistent Harness and Memlet.">
 <meta property="og:site_name" content="Nocturne Lab">
 <meta property="og:url" content="https://ian-nocturne.github.io/ian-nocturne/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://ian-nocturne.github.io/ian-nocturne/art/cover.jpg?v=2">
+<meta property="og:image" content="https://ian-nocturne.github.io/ian-nocturne/art/cover.jpg?v=3">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Ian’s profile in the moonlight, beside a vermilion cursor.">
+<meta property="og:image:alt" content="A little house on a moonlit hill, with one vermilion window.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ian-nocturne.github.io/ian-nocturne/art/cover.jpg?v=2">
-<link href="studio.css?v=2" rel="stylesheet">
-<script src="study.js?v=2" defer></script>
+<meta name="twitter:image" content="https://ian-nocturne.github.io/ian-nocturne/art/cover.jpg?v=3">
+<meta name="twitter:image:alt" content="A little house on a moonlit hill, with one vermilion window.">
+<link href="studio.css?v=3" rel="stylesheet">
+<script src="study.js?v=3" defer></script>
 </head>
 <body id="top">
-<a class="skip" href="#work">Skip to projects</a>
-<header class="mast wrap">
- <a class="signature" href="#top" aria-label="Ian · Nocturne Lab home"><img width="44" height="44" src="art/ian.jpg?v=2" alt=""><span>Nocturne Lab<span class="pixel"></span></span></a>
- <nav aria-label="Language and profile">
- <a class="language" lang="ko" hreflang="ko" href="ko.html">한국어</a>
- <a href="https://github.com/ian-nocturne">GitHub<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17 17 3M4 3h13v13"/></svg></a>
- </nav>
+<a href="#work" class="skip">Skip to tools</a>
+<header class="wrap mast">
+<a href="#top" class="sig"><img src="art/ian.jpg?v=3" width="42" height="42" alt="">Nocturne Lab</a>
+<nav aria-label="Workshop">
+<a href="#work">Tools</a><a class="lang" lang="ko" hreflang="ko" href="ko.html">한국어</a><a href="https://github.com/ian-nocturne">GitHub<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+</nav>
 </header>
 <main>
- <div class="wrap lead">
-  <div class="mark">Ian’s workshop <span aria-hidden="true">/</span> <span lang="en">AFTER HOURS</span></div>
-  <h1><span>“Give me a minute.</span> <span><em>I’ll make it.</em>”</span></h1>
-  <p>I’m Ian. I used to say “I wish there were an app for that.” Vibe coding gave me the next sentence.</p>
+<section class="night" aria-labelledby="topic">
+<div class="wrap fold">
+<div class="intro">
+<p class="eyebrow"><span>Field notes</span><i aria-hidden="true"></i><a href="https://github.com/ian-nocturne/persistent-harness">Persistent Harness<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></p>
+<h1 id="topic">A shift note <br>turns into a <br><em>scratch ticket.</em></h1>
+<blockquote>“We take turns working late. Even if we’re never awake together, could you make something on a phone that gives us a laugh in the morning?”</blockquote>
+<p class="context">Gemini tried a shift receipt first, then a scratch ticket. Both came from the same prompt.</p>
+</div>
+<div id="sketch" role="group" aria-label="A recreation of the shift receipt and morning ticket">
+<div class="switch" role="group" aria-label="Compare drafts" hidden>
+ <button type="button" id="show-a" aria-controls="first" aria-pressed="false"><span>A</span>Receipt</button>
+ <button type="button" id="show-b" aria-controls="second" aria-pressed="true"><span>B</span>Ticket</button>
+</div>
+<div class="paper" id="paper">
+ <div id="first" class="slip first">
+  <div class="strip"><b>01</b><span>NIGHT SHIFT</span><span aria-hidden="true">✳</span></div>
+  <h2>Shift receipt</h2>
+  <div class="route">Night shift <i aria-hidden="true"></i> Early shift</div>
+  <div class="memo">Two days since we last saw each other. Leaving this receipt as proof of life in case you forgot about me.</div>
+  <p class="signed">Still here<i class="barcode" aria-hidden="true"></i></p>
  </div>
- <figure class="print wrap">
-  <a href="#sketch" aria-label="Open the sketch behind the picture"><img src="art/workshop.jpg" alt="Lines of code spill from a desk under a lamp into a moonlit mountain range." width="1600" height="533" fetchpriority="high"></a>
-  <figcaption><span>One desk, after hours.</span><a href="#sketch">A sketch <span aria-hidden="true">↓</span></a></figcaption>
- </figure>
- <section id="work" class="wrap projects" aria-label="Selected projects">
-  <h2 class="shelf">On the workbench <small>OPEN SOURCE</small></h2>
-  <article class="row">
-   <div class="name"><span class="ink">01</span><h3>Persistent Harness</h3><p class="kind">Claude Code · Gemini in Antigravity</p></div>
-   <div class="story">
-    <h4>I never asked for a lottery ticket.</h4>
-    <p>I asked for something to make two people on opposite shifts smile in the morning. In one early trial, Gemini made a shift receipt. Then it tried a scratch ticket. The prize was a three-minute shoulder rub.</p>
-    <p>That leap is my favorite part. I built a skill and optional project hooks that keep the first draft and give the agent a chance to try another approach.</p>
-    <div class="links"><a href="https://ian-nocturne.github.io/persistent-harness/#film">Watch the film<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17 17 3M4 3h13v13"/></svg></a><a href="https://github.com/ian-nocturne/persistent-harness/blob/v2.0.0/docs/NATIVE_PROOF.md">Trial notes<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17 17 3M4 3h13v13"/></svg></a><a href="https://github.com/ian-nocturne/persistent-harness">Source<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17 17 3M4 3h13v13"/></svg></a></div>
-   </div>
-  </article>
-  <article class="row">
-   <div class="name"><span class="ink">02</span><h3>Memlet</h3><p class="kind">Python · CLI</p></div>
-   <div class="story">
-    <h4>Can I still trust last week’s note?</h4>
-    <p>After a rewrite, a perfectly convincing note for the next coding agent can describe a function that no longer exists. Memlet ties the note to the code and flags what needs another look.</p>
-    <div class="links"><a href="https://github.com/ian-nocturne/ian-nocturne/blob/c47bd4ea666ecf867b37cad39d63f769065d35da/README.md#memlet--agent-memory-you-can-re-check">Walkthrough<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17 17 3M4 3h13v13"/></svg></a><a href="https://github.com/ian-nocturne/memlet">Source<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17 17 3M4 3h13v13"/></svg></a></div>
-   </div>
-  </article>
- </section>
- <div class="night">
-  <section id="sketch" class="wrap drawing" aria-labelledby="sketch-title">
-   <div class="prompt">
-    <div class="mark">In the margin <span aria-hidden="true">/</span> № 01</div>
-    <h2 id="sketch-title">I drew a single line.</h2>
-    <p aria-live="polite" id="thought" data-light="You came all the way down here and turned the light on. I’m Ian. Nice to meet you." data-rest="I see a mountain ridge. Want to turn the paper?" data-turned="I tend to linger over a profile, especially the little curve where the forehead meets the bridge of the nose. It’s different every time.">I see a mountain ridge. Want to turn the paper?</p>
-    <div class="actions">
-     <button type="button" id="turn" aria-controls="sheet thought" aria-pressed="false" hidden data-rest="Turn the sheet" data-turned="Turn back"><svg viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.4" fill="none" aria-hidden="true"><path d="M17 5.5A8 8 0 1 0 18 12M17 1v5h-5"/></svg><span>Turn the sheet</span></button>
-     <button type="button" id="lamp" aria-controls="sheet thought" aria-pressed="false" hidden data-dark="Light on" data-light="Light off"><span>Light on</span></button>
-    </div>
-    <noscript>Imagine the page turned a quarter turn clockwise. The line becomes a profile.</noscript>
-   </div>
-   <figure id="sheet">
-    <img id="cameo" src="art/ian.jpg?v=2" width="512" height="512" hidden alt="Ian in profile, looking toward a small red cursor in the moonlight.">
-    <svg role="img" aria-label="A ridge turns into the contour of a face when rotated a quarter turn." viewBox="0 0 400 400">
-     <defs><path id="line" d="M 77,48 C 112,29 175,32 213,61 C 238,80 247,106 251,135 C 252,148 259,158 254,171 C 252,177 247,183 250,190 C 253,200 261,211 261,217 C 261,222 251,223 249,226 C 247,229 252,233 247,235 C 245,236 242,236 239,236 C 243,238 245,240 242,243 C 239,246 236,246 238,251 C 243,263 234,275 224,273 C 210,271 195,263 188,264 C 177,265 163,289 162,309 C 160,337 137,347 96,361"/></defs>
-     <circle cx="200" cy="200" r="150" stroke="currentColor" stroke-opacity=".16" fill="none" stroke-dasharray="2,4"/>
-     <path d="M15 200h14m342 0h14M200 15v14m0 342v14" fill="none" stroke="currentColor" opacity=".55"/>
-     <g id="contour" stroke="currentColor" stroke-width="1.14" fill="none"><use href="#line" transform="translate(-63,14.4)" stroke-opacity="0.12"/><use href="#line" transform="translate(-56,12.8)" stroke-opacity="0.19"/><use href="#line" transform="translate(-49,11.2)" stroke-opacity="0.25"/><use href="#line" transform="translate(-42,9.6)" stroke-opacity="0.32"/><use href="#line" transform="translate(-35,8.0)" stroke-opacity="0.39"/><use href="#line" transform="translate(-28,6.4)" stroke-opacity="0.46"/><use href="#line" transform="translate(-21,4.8)" stroke-opacity="0.53"/><use href="#line" transform="translate(-14,3.2)" stroke-opacity="0.59"/><use href="#line" transform="translate(-7,1.6)" stroke-opacity="0.66"/><use href="#line" stroke-width="2.2"/><rect x="276.6" y="228.2" width="13" height="13" stroke="none" fill="#ff6439"/></g>
-    </svg>
-   </figure>
-  </section>
+ <div id="second" class="slip">
+  <div class="strip"><b>02</b><span>NIGHT SHIFT</span><span aria-hidden="true">✳</span></div>
+  <h2>Morning ticket</h2>
+  <div class="route">Night shift <i aria-hidden="true"></i> Early shift</div>
+  <div class="patch">
+   <div class="win" id="win"><span>Shoulder rub</span><b>3 minutes</b></div>
+   <canvas hidden id="foil" width="720" height="252" aria-hidden="true" data-text="Scratch here" data-lang="en"></canvas>
+  </div>
+  <div class="serial"><span aria-hidden="true">№ 0002</span><button id="reveal" type="button" hidden data-flip="Play again" data-open="Reveal" aria-controls="win" aria-expanded="false">Reveal</button></div>
  </div>
+</div>
+<p class="caption">Both examples are redrawn from an early trial.</p>
+<p role="status" aria-live="polite" id="announce" class="sr" data-win="A three-minute shoulder rub" data-reset="Scratch here"></p>
+</div></div>
+<div class="vista"><img width="1600" height="533" src="art/workshop.jpg" fetchpriority="high" alt="Gold lines run from a laptop across the hills to a single lit window."></div>
+</section>
+<section class="wrap tools" id="work" aria-labelledby="ht">
+<h2 id="ht">Open-source tools</h2>
+<article>
+ <h3><a href="https://github.com/ian-nocturne/persistent-harness">Persistent Harness<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></h3>
+ <div>
+ <p>A skill that keeps the first draft and asks a coding agent to try another approach. Try both versions before deciding which to keep.</p>
+ <p>Sending a ticket to a second phone took 338 characters at first. In that trial, a preset coupon could later be shared in 14.</p>
+ <div class="links"><a href="https://ian-nocturne.github.io/persistent-harness/#film">Short film<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://ian-nocturne.github.io/persistent-harness/#bookshop">Compare drafts<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/ian-nocturne/persistent-harness/blob/v2.0.0/docs/NATIVE_PROOF.md">Trial notes<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+ </div>
+</article>
+<article>
+ <h3><a href="https://github.com/ian-nocturne/memlet">Memlet<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></h3>
+ <div>
+ <p>Yesterday’s note can sound convincing long after the code has changed. Memlet links a note to the code it describes and flags it for another look when the code changes.</p>
+ <div class="links"><a href="https://github.com/ian-nocturne/memlet/tree/v9.5.0">Worked example<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/ian-nocturne/memlet">Source code<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+ </div>
+</article>
+</section>
 </main>
-<footer class="wrap"><span>Ian <i>/</i> Nocturne Lab</span><a href="#top">Back to top ↑</a></footer>
-</body>
-</html>
+<footer class="wrap"><span>Nocturne Lab <i aria-hidden="true">/</i> <a href="https://github.com/ian-nocturne">Ian<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></span><a href="#top">Back to top ↑</a></footer>
+</body></html>
